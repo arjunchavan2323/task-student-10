@@ -1,0 +1,34 @@
+<table class="table table-bordered" *ngIf="getstudent.length > 0; else notos">
+    <thead>
+        <tr>
+            <th>sr no</th>
+            <th>fullName</th>
+            <th>program</th>
+            <th>location</th>
+            <th>Iscomplete</th>
+            <th>edit</th>
+            <th>delete</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr *ngFor="let std of getstudent;index as i; TrackBy : TrackBystudent">
+            <td>{{i+1}}</td>
+            <td>{{std.fullName}}</td>
+            <td>{{std.program}}</td>
+            <td>{{std.location}}</td>
+            <td>{{std.Iscomplete ? 'Yes' :'No'}}</td>
+            <td><button mat-mini-fab color="primary" (click)="oneditbtn(std)" >
+                <mat-icon>edit</mat-icon>
+            </button></td>
+            <td><button mat-mini-fab color="warn" (click)="ondeletebtn(std.studentId)">
+                <mat-icon>delete</mat-icon>
+            </button></td>
+        </tr>
+    </tbody>
+</table>
+
+<ng-template #notos>
+    <p class="alert alert-danger">
+       Plz enter valid Todos !!!
+    </p>
+</ng-template>
